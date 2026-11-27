@@ -1,0 +1,50 @@
+CAMPUS LOST AND FOUND PORTAL - BACKEND UPDATE
+
+1. Keep your existing project-root .env file. Do not replace it.
+   It must contain MONGO_URI and JWT_SECRET.
+
+2. Replace your existing backend folder with this backend folder.
+   Your project-root node_modules/package.json can remain as they are.
+
+3. Start the API from the backend folder:
+   cd backend
+   node server.js
+
+4. Register at least one student account using POST /api/auth/register.
+
+5. To create at least 10 sample items, stop the server with Ctrl+C.
+   From inside backend, run:
+   node scripts/seedItems.js
+   Then start the server again:
+   node server.js
+
+6. To make your own registered account an admin:
+   Stop the server, then from inside backend run:
+   node scripts/makeAdmin.js "your-registered-email@example.com"
+   Start the server again and log in again. Admin access is not available through public registration.
+
+7. API base URL: http://localhost:5000
+
+Main routes:
+POST   /api/auth/register
+POST   /api/auth/login
+GET    /api/items
+GET    /api/items/:id
+POST   /api/items                 (token required)
+GET    /api/items/my/reported     (token required)
+PUT    /api/items/:id             (owner/admin token required)
+DELETE /api/items/:id             (owner/admin token required)
+POST   /api/claims                (token required)
+GET    /api/claims/my             (token required)
+GET    /api/claims                 (admin token required)
+PUT    /api/claims/:id/approve    (admin token required)
+PUT    /api/claims/:id/reject     (admin token required)
+GET    /api/dashboard             (student token required)
+GET    /api/admin/dashboard       (admin token required)
+GET    /api/admin/users           (admin token required)
+PATCH  /api/admin/items/:id/status (admin token required)
+
+For protected routes, add this header:
+Authorization: Bearer YOUR_LOGIN_TOKEN
+
+For JSON request bodies, choose Body > raw > JSON in Postman.
